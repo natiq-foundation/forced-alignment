@@ -62,6 +62,15 @@ def _get_s3_client(s3_config: S3Config):
     return boto3.client("s3", **client_kwargs)
 
 
+def _json_default(value):
+    # Kombu restores Celery UUID values as uuid.UUID objects. Write them as
+    # plain strings so the backend can parse the S3 file with a standard JSON
+    # parser. Leave every other unsupported type to json.dumps, which raises.
+    if isinstance(value, uuid.UUID):
+        return str(value)
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
 def _upload_alignment_to_s3(words_timestamps, additional, s3_config: S3Config) -> str:
     bucket = s3_config.bucket
     prefix = (s3_config.prefix or "").strip("/")
@@ -71,7 +80,7 @@ def _upload_alignment_to_s3(words_timestamps, additional, s3_config: S3Config) -
         "results": words_timestamps,
         "additional": additional,
     }
-    body = json.dumps(payload).encode("utf-8")
+    body = json.dumps(payload, default=_json_default).encode("utf-8")
 
     s3 = _get_s3_client(s3_config)
     s3.put_object(
