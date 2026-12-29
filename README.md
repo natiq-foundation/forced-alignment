@@ -102,17 +102,9 @@ The consumer will listen for messages on the configured queue and process them a
 
 #### Storage Configuration
 
-RabbitMQ mode uploads alignment JSON to S3-compatible object storage. The bucket name matches the Natiq Quran API (`AWS_STORAGE_BUCKET_NAME`).
-
-| Variable                    | Description                                                                                         | Default     | Required |
-| --------------------------- | --------------------------------------------------------------------------------------------------- | ----------- | -------- |
-| `AWS_STORAGE_BUCKET_NAME`   | S3 bucket that stores alignment result files                                                        | —           | Yes      |
-| `AWS_S3_BUCKET`             | Legacy bucket name, used only when `AWS_STORAGE_BUCKET_NAME` is unset                               | —           | No       |
-| `AWS_S3_PREFIX`             | Optional key prefix inside the bucket                                                               | `""`        | No       |
-| `AWS_REGION`                | AWS region used when building public object URLs                                                    | `us-east-1` | No       |
-| `AWS_S3_ENDPOINT_URL`       | Custom S3-compatible endpoint (path-style URLs). Omit for AWS S3                                     | —           | No       |
-| `AWS_ACCESS_KEY_ID`         | Access key for the S3 client                                                                        | —           | Yes      |
-| `AWS_SECRET_ACCESS_KEY`     | Secret key for the S3 client                                                                        | —           | Yes      |
+| Variable                    | Description                                      | Default | Required |
+| --------------------------- | ------------------------------------------------ | ------- | -------- |
+| `AWS_STORAGE_BUCKET_NAME`   | S3 bucket that stores alignment result files     | —       | Yes      |
 
 ## Usage
 
@@ -205,8 +197,6 @@ export RESULT_QUEUE_EXCHANGE=forced_alignment_result
 export RESULT_QUEUE_ROUTING_KEY=forcedalignment_result.processing
 export RESULT_CELERY_TASK_NAME=forced-alignment-result
 export AWS_STORAGE_BUCKET_NAME=forced-alignment
-export AWS_ACCESS_KEY_ID=your_access_key
-export AWS_SECRET_ACCESS_KEY=your_secret_key
 python main.py
 ```
 
@@ -270,8 +260,6 @@ docker run \
   -e RESULT_QUEUE_ROUTING_KEY=forcedalignment_result.processing \
   -e RESULT_CELERY_TASK_NAME=forced-alignment-result \
   -e AWS_STORAGE_BUCKET_NAME=forced-alignment \
-  -e AWS_ACCESS_KEY_ID=your_access_key \
-  -e AWS_SECRET_ACCESS_KEY=your_secret_key \
   forced-alignment
 ```
 
@@ -316,9 +304,7 @@ forced-alignment/
 ├── modes/
 │   ├── http.py           # HTTP API mode implementation
 │   └── rabbitmq.py       # RabbitMQ consumer mode implementation
-├── tests/                # Unit tests
 ├── main.py               # Entry point and mode selection
-├── s3_env.py             # S3 bucket environment variable resolution
 ├── requirements.txt      # Python dependencies
 ├── Dockerfile           # Docker configuration
 └── README.md            # This file

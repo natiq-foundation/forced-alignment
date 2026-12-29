@@ -4,7 +4,6 @@ from dotenv import load_dotenv
 
 from modes.http import start_http_server
 from modes.rabbitmq import start_consumer, QueueInfo, S3Config
-from s3_env import resolve_s3_bucket_name
 
 
 load_dotenv()
@@ -33,7 +32,7 @@ if __name__ == "__main__":
         result_queue_routing_key = os.environ.get(
             "RESULT_QUEUE_ROUTING_KEY", "forcedalignment_result.processing"
         )
-        s3_bucket = resolve_s3_bucket_name()
+        s3_bucket = os.environ["AWS_STORAGE_BUCKET_NAME"]
         s3_prefix = os.environ.get("AWS_S3_PREFIX", "")
         s3_region = os.environ.get("AWS_REGION", "us-east-1")
         s3_endpoint_url = os.environ.get("AWS_S3_ENDPOINT_URL")
