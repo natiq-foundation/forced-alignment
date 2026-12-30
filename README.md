@@ -100,6 +100,12 @@ The consumer will listen for messages on the configured queue and process them a
 | `RESULT_QUEUE_ROUTING_KEY` | Routing key for the result queue        | `forcedalignment_result.processing` | No       |
 | `RESULT_CELERY_TASK_NAME`  | Celery task name for result messages    | `forced-alignment-result`           | No       |
 
+#### Storage Configuration
+
+| Variable                    | Description                                      | Default | Required |
+| --------------------------- | ------------------------------------------------ | ------- | -------- |
+| `AWS_STORAGE_BUCKET_NAME`   | S3 bucket that stores alignment result files     | —       | Yes      |
+
 ## Usage
 
 ### HTTP Mode
@@ -190,6 +196,7 @@ export RESULT_QUEUE_NAME=forced_alignment_result
 export RESULT_QUEUE_EXCHANGE=forced_alignment_result
 export RESULT_QUEUE_ROUTING_KEY=forcedalignment_result.processing
 export RESULT_CELERY_TASK_NAME=forced-alignment-result
+export AWS_STORAGE_BUCKET_NAME=forced-alignment
 python main.py
 ```
 
@@ -252,6 +259,7 @@ docker run \
   -e RESULT_QUEUE_EXCHANGE=forced_alignment_result \
   -e RESULT_QUEUE_ROUTING_KEY=forcedalignment_result.processing \
   -e RESULT_CELERY_TASK_NAME=forced-alignment-result \
+  -e AWS_STORAGE_BUCKET_NAME=forced-alignment \
   forced-alignment
 ```
 
